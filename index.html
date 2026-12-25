@@ -16,5 +16,14 @@
     <div id="root"></div>
     <script src="./shim.js"></script>
     <script src="./bundle.js"></script>
+    <script>
+      // Keep the app and the book pages on the device after the first visit.
+      // If the service worker is unavailable or removed, the site loads from the network as before.
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+        });
+      }
+    </script>
   </body>
 </html>
